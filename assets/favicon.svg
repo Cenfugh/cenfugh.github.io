@@ -1,10 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#4f46e5"/>
-      <stop offset="1" stop-color="#a855f7"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#g)"/>
-  <text x="32" y="45" font-family="-apple-system, 'PingFang SC', 'Segoe UI', sans-serif" font-size="38" font-weight="800" fill="#ffffff" text-anchor="middle">C</text>
+  <!-- 外轮廓 / Solid pixel outline -->
+  <path fill="#1e2430" d="M8 8h48v4h4v4h4v32h-4v4h-4v4h-8v-4h-4v-8H20v8h-4v4H8v-4H4v-4H0V16h4v-4h4V8z"/>
+  <!-- 手柄主体 / Cobalt blue shell -->
+  <path fill="#2b5cc4" d="M8 12h48v4h4v32h-4v4h-8v-8h-4v-4H20v4h-4v8H8v-4H4V16h4v-4z"/>
+  <!-- 顶部高光与底部暗面 / Highlight & bevel shading -->
+  <path fill="#6695f2" d="M8 12h48v4H8zm-4 4h4v4H4zm52 0h4v4h-4z"/>
+  <path fill="#1d4294" d="M20 36h24v4H20zm-4 4h4v4h-4zm28 0h4v4h-4zM4 44h4v4H4zm52 0h4v4h-4zM8 48h8v4H8zm40 0h8v4h-8z"/>
+  <!-- 十字键与动作按键 / D-Pad & Action buttons -->
+  <path fill="#ffffff" d="M16 22h4v4h4v4h-4v4h-4v-4h-4v-4h4v-4z"/>
+  <rect x="47" y="21" width="6" height="6" fill="#ff7866"/>
+  <rect x="39" y="28" width="6" height="6" fill="#ffd460"/>
 </svg>

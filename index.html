@@ -5,16 +5,92 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>褚峰 / Chu Feng</title>
   <meta name="description" content="褚峰的个人主页。Personal site of Chu Feng.">
+  <meta name="theme-color" content="#cfe2fc">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="has-world">
+
+  <!-- ===== 滚动驱动像素世界背景：从高空云端下降至地面 / Sky-to-Ground Pixel World ===== -->
+  <div class="pixel-world" id="pixel-world" aria-hidden="true">
+    <!-- 0. 连续垂直大气天空层 / Tall vertical atmosphere gradient -->
+    <div class="pw-sky" id="pw-sky"></div>
+    <div class="pw-grid" id="pw-grid"></div>
+
+    <!-- 1. 高空云层、像素暖阳与飞鸟 / High-altitude sun, clouds & birds -->
+    <div class="pw-layer pw-clouds-high" id="pw-clouds-high">
+      <div class="pw-sun"></div>
+
+      <svg class="pw-cloud c-h1" viewBox="0 0 128 56">
+        <path fill="#ffffff" d="M40 8h32v8h24v8h16v8h8v16H8V32h8v-8h16v-8h8V8z"/>
+        <path fill="#d4e4f9" d="M8 40h112v8H8z"/>
+      </svg>
+
+      <svg class="pw-cloud c-h2" viewBox="0 0 104 48">
+        <path fill="#ffffff" d="M32 8h28v8h20v8h16v16H8V24h16v-8h8V8z"/>
+        <path fill="#d4e4f9" d="M8 32h88v8H8z"/>
+      </svg>
+
+      <svg class="pw-cloud c-h3" viewBox="0 0 88 40">
+        <path fill="#ffffff" d="M24 8h28v8h20v16H8V16h16V8z"/>
+        <path fill="#d4e4f9" d="M8 24h64v8H8z"/>
+      </svg>
+
+      <svg class="pw-birds" viewBox="0 0 64 28">
+        <path class="bird-1" fill="#6d8cb8" d="M4 8h8v4h4v4h4v-4h4V8h8v4h-8v4h-4v4h-4v-4h-4v-4H4V8z"/>
+        <path class="bird-2" fill="#829ec7" d="M38 16h6v3h3v3h3v-3h3v-3h6v3h-6v3h-3v3h-3v-3h-3v-3h-6v-3z"/>
+      </svg>
+    </div>
+
+    <!-- 2. 中层穿行云海（下降途中掠过） / Mid-altitude passing clouds -->
+    <div class="pw-layer pw-clouds-mid" id="pw-clouds-mid">
+      <svg class="pw-cloud c-m1" viewBox="0 0 120 48">
+        <path fill="#ffffff" d="M36 8h36v8h24v8h16v16H8V24h16v-8h12V8z"/>
+        <path fill="#dce8f8" d="M8 32h104v8H8z"/>
+      </svg>
+
+      <svg class="pw-cloud c-m2" viewBox="0 0 96 44">
+        <path fill="#ffffff" d="M28 8h28v8h20v8h12v12H8V24h12v-8h8V8z"/>
+        <path fill="#dce8f8" d="M8 28h80v8H8z"/>
+      </svg>
+
+      <svg class="pw-cloud c-m3" viewBox="0 0 80 36">
+        <path fill="#ffffff" d="M24 8h24v8h16v12H8V16h16V8z"/>
+        <path fill="#dce8f8" d="M8 22h56v6H8z"/>
+      </svg>
+    </div>
+
+    <!-- 3. 远景像素群山与微光海平线 / Distant mountains & shimmering sea -->
+    <div class="pw-layer pw-far-horizon" id="pw-far-horizon"></div>
+
+    <!-- 4. 中景连绵青峦与像素松林 / Midground hills & pixel pines -->
+    <div class="pw-layer pw-mid-hills" id="pw-mid-hills"></div>
+
+    <!-- 5. 近景落地草甸、摇曳野花与砂岩地面 / Foreground meadow, flowers & earth -->
+    <div class="pw-layer pw-ground" id="pw-ground">
+      <div class="pw-flowers"></div>
+      <div class="pw-turf"></div>
+    </div>
+  </div>
 
   <!-- ===== 导航栏 / Navigation ===== -->
   <header class="site-header" id="site-header">
     <div class="container nav-inner">
       <a class="brand" href="#hero">
-        <span class="brand-mark">C</span>
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="26" height="26">
+            <path fill="#1e2430" d="M8 8h48v4h4v4h4v32h-4v4h-4v4h-8v-4h-4v-8H20v8h-4v4H8v-4H4v-4H0V16h4v-4h4V8z"/>
+            <path fill="#2b5cc4" d="M8 12h48v4h4v32h-4v4h-8v-8h-4v-4H20v4h-4v8H8v-4H4V16h4v-4z"/>
+            <path fill="#6695f2" d="M8 12h48v4H8zm-4 4h4v4H4zm52 0h4v4h-4z"/>
+            <path fill="#1d4294" d="M20 36h24v4H20zm-4 4h4v4h-4zm28 0h4v4h-4zM4 44h4v4H4zm52 0h4v4h-4zM8 48h8v4H8zm40 0h8v4h-8z"/>
+            <path fill="#ffffff" d="M16 22h4v4h4v4h-4v4h-4v-4h-4v-4h4v-4z"/>
+            <rect x="47" y="21" width="6" height="6" fill="#ff7866"/>
+            <rect x="39" y="28" width="6" height="6" fill="#ffd460"/>
+          </svg>
+        </span>
         <span class="zh">褚峰</span><span class="en">Chu Feng</span>
       </a>
 
@@ -40,29 +116,50 @@
   <!-- ===== 首屏 / Hero ===== -->
   <section class="hero" id="hero">
     <div class="container hero-inner">
-      <div class="hero-avatar">
-        <img src="assets/avatar.jpg" alt="avatar">
+      <div class="hero-avatar pixel-box hero-enter" style="--delay: 0ms">
+        <img src="assets/avatar.jpg" alt="褚峰 / Chu Feng">
       </div>
-      <h1 class="hero-name">
+
+      <h1 class="hero-name hero-enter" style="--delay: 60ms">
         <span class="zh">褚 峰</span><span class="en">Chu Feng</span>
       </h1>
-      <p class="hero-title">
+
+      <p class="hero-title hero-enter" style="--delay: 120ms">
+        <span class="title-dot" aria-hidden="true"></span>
         <span class="zh">游戏客户端开发工程师</span>
         <span class="en">Game Client Developer</span>
       </p>
-      <p class="hero-intro">
+
+      <p class="hero-intro hero-enter" style="--delay: 180ms">
         <span class="zh">5年游戏开发经验，现任职于网易。曾就职于字节跳动、乐狗游戏等。</span>
         <span class="en">Game developer with 5 years of experience, currently at NetEase. Previously at ByteDance, Legou Games and more.</span>
       </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#experience"><span class="zh">查看履历</span><span class="en">View resume</span></a>
-        <a class="btn btn-ghost" href="#contact"><span class="zh">联系我</span><span class="en">Contact me</span></a>
+
+      <div class="hero-actions hero-enter" style="--delay: 240ms">
+        <a class="btn btn-primary" href="#experience">
+          <span class="zh">查看履历</span><span class="en">View resume</span>
+        </a>
+        <a class="btn btn-ghost" href="#contact">
+          <span class="zh">联系我</span><span class="en">Contact me</span>
+        </a>
       </div>
-      <div class="hero-social">
-        <a href="https://github.com/Cenfugh" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
-        <a href="mailto:fun.c@outlook.com" aria-label="Email">Email</a>
+
+      <div class="hero-social hero-enter" style="--delay: 300ms">
+        <a class="social-item" href="https://github.com/Cenfugh" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path fill="currentColor" d="M5 1h6v1h2v1h1v2h1v6h-1v2h-1v1h-2v-3h-1v-1h2V9h1V6h-1V4h-1v1H9v1H7V5H5V4H4v2H3v3h1v1h2v1H5v1H3v-1H2v-1H1V5h1V3h1V2h2V1z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a class="social-item" href="mailto:fun.c@outlook.com" aria-label="Email">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+            <path fill="currentColor" d="M1 3h14v10H1V3zm2 2v1h2v1h2v1h2V7h2V6h2V5H3zm0 3v3h10V8h-2v1H9v1H7V9H5V8H3z"/>
+          </svg>
+          <span>Email</span>
+        </a>
       </div>
     </div>
+
     <a class="hero-scroll" href="#about" aria-label="Scroll down">↓</a>
   </section>
 
@@ -72,8 +169,8 @@
     <section class="section" id="about">
       <div class="container">
         <h2 class="section-title reveal"><span class="zh">关于我</span><span class="en">About me</span></h2>
-        <div class="about-grid reveal">
-          <div class="about-text">
+        <div class="about-grid">
+          <div class="about-text pixel-box reveal">
             <p>
               <span class="zh">从业五年的游戏开发工程师，先后在字节跳动、乐狗和网易等公司参与多款游戏研发，目前专注于技能、怪物 AI、寻路等核心战斗 Gameplay 开发，曾参与过客户端系统 UI 和引擎工具开发。</span>
               <span class="en">A game developer with five years of experience, I've worked on multiple titles at ByteDance, Legou and NetEase. I currently focus on core combat gameplay — skills, monster AI and pathfinding — and have also worked on client system UI and engine tooling.</span>
@@ -83,7 +180,8 @@
               <span class="en">Outside of work, I enjoy games, music and photography — I love single-player and console games, listen to a lot of J-POP, and I'm a Nikon guy.</span>
             </p>
           </div>
-          <div class="about-facts">
+
+          <div class="about-facts pixel-box reveal" style="--reveal-delay: 90ms">
             <div class="fact">
               <span class="fact-label"><span class="zh">所在地</span><span class="en">Location</span></span>
               <span class="fact-value"><span class="zh">浙江 · 杭州</span><span class="en">Hangzhou, Zhejiang</span></span>
@@ -94,14 +192,24 @@
             </div>
             <div class="fact">
               <span class="fact-label"><span class="zh">常用技术</span><span class="en">Stack</span></span>
-              <div class="fact-value fact-stack">
-                <span>Messiah · Unity · Cocos · UE4</span>
-                <span>Python · Lua · C# · C++</span>
+              <div class="fact-stack">
+                <div class="stack-row">
+                  <span class="pixel-tag">Messiah</span>
+                  <span class="pixel-tag">Unity</span>
+                  <span class="pixel-tag">Cocos</span>
+                  <span class="pixel-tag">UE4</span>
+                </div>
+                <div class="stack-row">
+                  <span class="pixel-tag tag-alt">Python</span>
+                  <span class="pixel-tag tag-alt">Lua</span>
+                  <span class="pixel-tag tag-alt">C#</span>
+                  <span class="pixel-tag tag-alt">C++</span>
+                </div>
               </div>
             </div>
             <div class="fact">
               <span class="fact-label"><span class="zh">邮箱</span><span class="en">Email</span></span>
-              <span class="fact-value">fun.c@outlook.com</span>
+              <a class="fact-value fact-mail" href="mailto:fun.c@outlook.com">fun.c@outlook.com</a>
             </div>
           </div>
         </div>
@@ -112,11 +220,13 @@
     <section class="section section-alt" id="experience">
       <div class="container">
         <h2 class="section-title reveal"><span class="zh">工作履历</span><span class="en">Experience</span></h2>
-        <div class="timeline">
-          <div class="timeline-item reveal">
+        <div class="timeline" id="timeline">
+          <div class="timeline-progress" id="timeline-progress" aria-hidden="true"></div>
+
+          <div class="timeline-item is-current reveal">
             <span class="timeline-year">2024 — <span class="zh">至今</span><span class="en">Present</span></span>
             <div class="timeline-dot"></div>
-            <div class="timeline-card">
+            <div class="timeline-card pixel-box">
               <div class="timeline-head">
                 <h3><span class="zh">高级游戏客户端开发工程师</span><span class="en">Senior Game Client Developer</span></h3>
               </div>
@@ -127,10 +237,11 @@
               </p>
             </div>
           </div>
+
           <div class="timeline-item reveal">
             <span class="timeline-year">2023 — 2024</span>
             <div class="timeline-dot"></div>
-            <div class="timeline-card">
+            <div class="timeline-card pixel-box">
               <div class="timeline-head">
                 <h3><span class="zh">高级游戏客户端开发工程师</span><span class="en">Senior Game Client Developer</span></h3>
               </div>
@@ -141,10 +252,11 @@
               </p>
             </div>
           </div>
+
           <div class="timeline-item reveal">
             <span class="timeline-year">2022 — 2023</span>
             <div class="timeline-dot"></div>
-            <div class="timeline-card">
+            <div class="timeline-card pixel-box">
               <div class="timeline-head">
                 <h3><span class="zh">游戏客户端开发工程师</span><span class="en">Game Client Developer</span></h3>
               </div>
@@ -155,10 +267,11 @@
               </p>
             </div>
           </div>
+
           <div class="timeline-item reveal">
             <span class="timeline-year">2021 — 2022</span>
             <div class="timeline-dot"></div>
-            <div class="timeline-card">
+            <div class="timeline-card pixel-box">
               <div class="timeline-head">
                 <h3><span class="zh">游戏客户端开发工程师</span><span class="en">Game Client Developer</span></h3>
               </div>
@@ -169,10 +282,11 @@
               </p>
             </div>
           </div>
+
           <div class="timeline-item reveal">
             <span class="timeline-year">2017 — 2021</span>
             <div class="timeline-dot"></div>
-            <div class="timeline-card">
+            <div class="timeline-card pixel-box">
               <div class="timeline-head">
                 <h3><span class="zh">计算机科学与技术 · 本科</span><span class="en">B.S. in Computer Science</span></h3>
               </div>
@@ -193,7 +307,7 @@
         <h2 class="section-title reveal"><span class="zh">博客</span><span class="en">Blog</span></h2>
         <div class="post-list">
           <!-- TODO: 每新增一篇博客，在 blog/ 下新建一个 HTML 文件，并在这里加一条链接 -->
-          <a class="post-item reveal" href="blog/hello-world.html">
+          <a class="post-item pixel-box reveal" href="blog/hello-world.html">
             <div class="post-meta">
               <span class="post-date">2025-06-14</span>
               <span class="post-tag">#<span class="zh">示例</span><span class="en">Example</span></span>
@@ -211,40 +325,49 @@
     <!-- ===== 摄影 / Photography ===== -->
     <section class="section section-alt" id="photography">
       <div class="container">
+        <h2 class="section-title reveal"><span class="zh">相册</span><span class="en">Gallery</span></h2>
         <!-- 相册：src 为缩略图（thumb/），data-full 为原图（full/），点击灯箱显示原图 -->
-        <div class="photo-grid reveal">
-          <figure class="photo-item" data-full="assets/photos/full/photo-1.jpg">
-            <img src="assets/photos/thumb/photo-1.webp" alt="Photo 1" loading="lazy" decoding="async">
+        <div class="photo-grid">
+          <figure class="photo-item pixel-box reveal" style="--reveal-delay: 0ms" data-full="assets/photos/full/photo-1.jpg">
+            <div class="photo-frame"><img src="assets/photos/thumb/photo-1.webp" alt="Photo 1" loading="lazy" decoding="async"></div>
           </figure>
-          <figure class="photo-item" data-full="assets/photos/full/photo-2.jpg">
-            <img src="assets/photos/thumb/photo-2.webp" alt="Photo 2" loading="lazy" decoding="async">
+          <figure class="photo-item pixel-box reveal" style="--reveal-delay: 60ms" data-full="assets/photos/full/photo-2.jpg">
+            <div class="photo-frame"><img src="assets/photos/thumb/photo-2.webp" alt="Photo 2" loading="lazy" decoding="async"></div>
           </figure>
-          <figure class="photo-item" data-full="assets/photos/full/photo-3.jpg">
-            <img src="assets/photos/thumb/photo-3.webp" alt="Photo 3" loading="lazy" decoding="async">
+          <figure class="photo-item pixel-box reveal" style="--reveal-delay: 120ms" data-full="assets/photos/full/photo-3.jpg">
+            <div class="photo-frame"><img src="assets/photos/thumb/photo-3.webp" alt="Photo 3" loading="lazy" decoding="async"></div>
           </figure>
-          <figure class="photo-item" data-full="assets/photos/full/photo-4.jpg">
-            <img src="assets/photos/thumb/photo-4.webp" alt="Photo 4" loading="lazy" decoding="async">
+          <figure class="photo-item pixel-box reveal" style="--reveal-delay: 180ms" data-full="assets/photos/full/photo-4.jpg">
+            <div class="photo-frame"><img src="assets/photos/thumb/photo-4.webp" alt="Photo 4" loading="lazy" decoding="async"></div>
           </figure>
-          <figure class="photo-item" data-full="assets/photos/full/photo-5.jpg">
-            <img src="assets/photos/thumb/photo-5.webp" alt="Photo 5" loading="lazy" decoding="async">
+          <figure class="photo-item pixel-box reveal" style="--reveal-delay: 240ms" data-full="assets/photos/full/photo-5.jpg">
+            <div class="photo-frame"><img src="assets/photos/thumb/photo-5.webp" alt="Photo 5" loading="lazy" decoding="async"></div>
           </figure>
-          <figure class="photo-item" data-full="assets/photos/full/photo-6.jpg">
-            <img src="assets/photos/thumb/photo-6.webp" alt="Photo 6" loading="lazy" decoding="async">
+          <figure class="photo-item pixel-box reveal" style="--reveal-delay: 300ms" data-full="assets/photos/full/photo-6.jpg">
+            <div class="photo-frame"><img src="assets/photos/thumb/photo-6.webp" alt="Photo 6" loading="lazy" decoding="async"></div>
           </figure>
         </div>
       </div>
     </section>
 
     <!-- ===== 联系 / Contact ===== -->
-    <section class="section" id="contact">
-      <div class="container contact-inner">
-        <h2 class="section-title reveal"><span class="zh">联系我</span><span class="en">Get in touch</span></h2>
-        <p class="section-sub reveal">
-          <span class="zh">无论是工作机会、合作，还是只想打个招呼，都欢迎给我发邮件。</span>
-          <span class="en">Whether it's a job opportunity, a collaboration, or just a hello — feel free to email me.</span>
-        </p>
-        <div class="contact-actions reveal">
-          <a class="btn btn-primary" href="mailto:fun.c@outlook.com"><span class="zh">发送邮件</span><span class="en">Send email</span></a>
+    <section class="section section-contact" id="contact">
+      <div class="container">
+        <div class="contact-card pixel-box reveal">
+          <h2 class="section-title"><span class="zh">联系我</span><span class="en">Get in touch</span></h2>
+          <p class="section-sub">
+            <span class="zh">无论是工作机会、合作，还是只想打个招呼，都欢迎给我发邮件。</span>
+            <span class="en">Whether it's a job opportunity, a collaboration, or just a hello — feel free to email me.</span>
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:fun.c@outlook.com">
+              <span class="zh">发送邮件</span><span class="en">Send email</span>
+            </a>
+            <button class="btn btn-ghost" id="copy-email-btn" type="button" data-email="fun.c@outlook.com">
+              <span class="copy-default"><span class="zh">复制邮箱</span><span class="en">Copy email</span></span>
+              <span class="copy-done" hidden><span class="zh">已复制</span><span class="en">Copied!</span></span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -259,7 +382,12 @@
 
   <!-- 灯箱 / Lightbox -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">×</button>
+    <div class="lightbox-topbar">
+      <span class="lightbox-counter" id="lightbox-counter">1 / 6</span>
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">×</button>
+    </div>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Next photo">›</button>
     <div class="lightbox-spinner" id="lightbox-spinner"></div>
     <img src="" alt="" id="lightbox-img">
     <p class="lightbox-caption" id="lightbox-caption"></p>
